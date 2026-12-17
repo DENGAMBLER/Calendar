@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Мой календарь</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><div class="eyebrow">ТВОЁ ВРЕМЯ</div><h1>Календарь</h1></div>
+      <button class="settings-btn" id="settingsBtn" aria-label="Настройки">⚙</button>
+    </header>
+    <section class="monthbar">
+      <button class="arrow" id="prevMonth" aria-label="Предыдущий месяц">‹</button>
+      <div class="month-title" id="monthTitle"></div>
+      <button class="arrow" id="nextMonth" aria-label="Следующий месяц">›</button>
+    </section>
+    <section class="calendar">
+      <div class="weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+      <div class="days" id="days"></div>
+    </section>
+    <section class="selected-panel">
+      <div class="selected-heading"><div><div class="eyebrow">ВЫБРАННАЯ ДАТА</div><h2 id="selectedDate"></h2></div>
+        <button class="add-btn" id="addBtn">＋ Запись</button></div>
+      <div id="eventList" class="event-list"></div>
+    </section>
+    <div class="footer-note">Твои планы — в одном месте ✦</div>
+  </main>
+
+  <div class="modal hidden" id="eventModal">
+    <div class="sheet">
+      <div class="sheet-head"><h2 id="modalTitle">Новая запись</h2><button class="close" data-close="eventModal">×</button></div>
+      <label>Краткая запись <span>Появится в календаре</span></label>
+      <input id="shortText" maxlength="100" placeholder="Например: Работа · 15:00">
+      <label>Подробное описание <span>Личные заметки</span></label>
+      <textarea id="description" rows="4" placeholder="Добавь детали, адрес, список дел..."></textarea>
+      <div class="two-col">
+        <div><label>Время события</label><input id="eventTime" type="time"></div>
+        <div><label>Напомнить</label><select id="reminder"><option value="-1">Не нужно</option><option value="0">В момент события</option><option value="5">За 5 минут</option><option value="10">За 10 минут</option><option value="15">За 15 минут</option><option value="30">За 30 минут</option><option value="60">За 1 час</option><option value="120">За 2 часа</option><option value="1440">За 1 день</option></select></div>
+      </div>
+      <div class="modal-actions"><button class="delete-btn hidden" id="deleteBtn">Удалить</button><button class="save-btn" id="saveBtn">Сохранить запись</button></div>
+      <p class="hint">Для уведомлений бот должен быть запущен, а ты должен хотя бы раз нажать Start в его личном чате.</p>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="settingsModal">
+    <div class="sheet">
+      <div class="sheet-head"><h2>Настройки</h2><button class="close" data-close="settingsModal">×</button></div>
+      <label>Цветовая тема</label>
+      <div class="themes">
+        <button data-theme="lavender"><i class="swatch lavender"></i>Лаванда</button>
+        <button data-theme="ocean"><i class="swatch ocean"></i>Океан</button>
+        <button data-theme="mint"><i class="swatch mint"></i>Мята</button>
+        <button data-theme="peach"><i class="swatch peach"></i>Персик</button>
+        <button data-theme="dark"><i class="swatch dark"></i>Ночная</button>
+      </div>
+      <p class="hint">Тема сохраняется автоматически.</p>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

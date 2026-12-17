@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: telegram-calendar
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 1 --threads 4
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: WEBAPP_URL
+        sync: false
+      - key: DATABASE_PATH
+        value: /var/data/calendar.db
+    disk:
+      name: calendar-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -5,7 +5,7 @@ import os, time, sqlite3, logging, requests
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-TOKEN = os.environ["BOT_TOKEN"]
+TOKEN = os.environ["9187986531:AAGklnuJ5zLWKoaknVA3y_a1-IPj3jTJYgo"]
 DB_PATH = os.environ.get("DATABASE_PATH", "calendar.db")
 WEBAPP_URL = os.environ.get("WEBAPP_URL", "").rstrip("/")
 API = f"https://api.telegram.org/bot{TOKEN}"
